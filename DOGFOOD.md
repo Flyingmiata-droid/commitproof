@@ -1,8 +1,8 @@
-# Dogfooding Stickler
+# Dogfooding Commitproof
 
-**Goal:** use Stickler for every commit on its own repo for one week, with **zero manual rewrites**. That's the success bar from `Goals.md` — it proves the tool solves a *daily* friction, not a one-time curiosity.
+**Goal:** use Commitproof for every commit on its own repo for one week, with **zero manual rewrites**. That's the success bar from `Goals.md` — it proves the tool solves a *daily* friction, not a one-time curiosity.
 
-The repo now has a root `commitlint.config.cjs`, so Stickler's enforcement loop actually engages on your own commits. Your API key is already set. commitlint is already installed.
+The repo now has a root `commitlint.config.cjs`, so Commitproof's enforcement loop actually engages on your own commits. Your API key is already set. commitlint is already installed.
 
 ---
 
@@ -17,7 +17,7 @@ The repo now has a root `commitlint.config.cjs`, so Stickler's enforcement loop 
    git commit -m "chore: initial commit"
    ```
 
-   (That first one is by hand — there's nothing staged for Stickler to describe yet.)
+   (That first one is by hand — there's nothing staged for Commitproof to describe yet.)
 
 2. **Open the stickler folder in VS Code** (`File > Open Folder` → the stickler folder). This matters: `${workspaceFolder}` in the launch config must be stickler.
 
@@ -25,15 +25,15 @@ The repo now has a root `commitlint.config.cjs`, so Stickler's enforcement loop 
 
 ## The daily loop
 
-1. Press **F5** (or Run → "Run Stickler (Extension Dev Host)"). VS Code compiles, then opens a second window — the **Extension Development Host** — with Stickler loaded.
+1. Press **F5** (or Run → "Run Commitproof (Extension Dev Host)"). VS Code compiles, then opens a second window — the **Extension Development Host** — with Commitproof loaded.
 
 2. In that host window, **open the stickler folder** again if it isn't already (so you're committing to this repo).
 
-3. Make a real change (you'll be editing Stickler itself this week). **Stage** it in the Source Control panel.
+3. Make a real change (you'll be editing Commitproof itself this week). **Stage** it in the Source Control panel.
 
-4. Click the **sparkle icon** in the Source Control title bar, or run **Stickler: Generate Commit Message** from the Command Palette (`Ctrl+Shift+P`).
+4. Click the **sparkle icon** in the Source Control title bar, or run **Commitproof: Generate Commit Message** from the Command Palette (`Ctrl+Shift+P`).
 
-5. Stickler drafts → validates against commitlint → regenerates until it passes → drops the message in the commit box.
+5. Commitproof drafts → validates against commitlint → regenerates until it passes → drops the message in the commit box.
 
 6. **Read it. Commit it. Don't silently fix it** — if you want to change it, log *why* (see below). That edit is the signal we care about.
 
@@ -49,7 +49,7 @@ Keep a running log in `DOGFOOD-LOG.md`. One line per commit:
 2026-06-09 | first-try pass? Y/N | did you edit it? Y/N | note
 ```
 
-The two numbers that decide whether Stickler is real:
+The two numbers that decide whether Commitproof is real:
 
 - **First-try pass rate** — did the message land without you touching it?
 - **Edit rate** — how often did you override it, and why (tone? wrong scope? missed the point of the change?).

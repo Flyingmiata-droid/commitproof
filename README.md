@@ -1,6 +1,6 @@
-# Stickler
+# Commitproof
 
-**Copilot ignores your commit instructions. Stickler enforces them.**
+**Copilot ignores your commit instructions. Commitproof enforces them.**
 
 AI-drafted git commit messages that obey your team's convention — Conventional Commits, custom scopes, banned words. Reads your staged diff, drafts a message that follows the rules you set, validates it against your repo's commitlint config, and regenerates until it passes — then drops it in the Source Control box.
 
@@ -8,18 +8,18 @@ AI-drafted git commit messages that obey your team's convention — Conventional
 
 ## Use
 
-1. Set `stickler.apiKey` (or export `ANTHROPIC_API_KEY`).
-2. Edit `stickler.instructions` to your convention.
-3. Stage changes, click the sparkle in the Source Control title bar (or run **Stickler: Generate Commit Message**).
+1. Set `commitproof.apiKey` (or export `ANTHROPIC_API_KEY`).
+2. Edit `commitproof.instructions` to your convention.
+3. Stage changes, click the sparkle in the Source Control title bar (or run **Commitproof: Generate Commit Message**).
 
-If your repo has a commitlint config, Stickler validates each draft against it and regenerates (up to 3x) until the message passes. No commitlint config → it just drafts.
+If your repo has a commitlint config, Commitproof validates each draft against it and regenerates (up to 3x) until the message passes. No commitlint config → it just drafts.
 
 ## Settings
 
-- `stickler.apiKey` — Anthropic API key (blank → `ANTHROPIC_API_KEY`).
-- `stickler.model` — default `claude-sonnet-4-6`.
-- `stickler.instructions` — your commit convention. Stickler obeys it.
-- `stickler.enforce` — validate against commitlint + regenerate-until-valid (default `true`).
+- `commitproof.apiKey` — Anthropic API key (blank → `ANTHROPIC_API_KEY`).
+- `commitproof.model` — default `claude-sonnet-4-6`.
+- `commitproof.instructions` — your commit convention. Commitproof obeys it.
+- `commitproof.enforce` — validate against commitlint + regenerate-until-valid (default `true`).
 
 ## Develop
 

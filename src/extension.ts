@@ -12,14 +12,14 @@ import {
 
 export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
-    vscode.commands.registerCommand("stickler.generate", generateCommitMessage)
+    vscode.commands.registerCommand("commitproof.generate", generateCommitMessage)
   );
 }
 
 export function deactivate() {}
 
 async function generateCommitMessage() {
-  const cfg = vscode.workspace.getConfiguration("stickler");
+  const cfg = vscode.workspace.getConfiguration("commitproof");
   const apiKey = await ensureApiKey(cfg);
   if (!apiKey) {
     return; // no key, and the user dismissed the setup prompt
@@ -27,14 +27,14 @@ async function generateCommitMessage() {
 
   const repo = getActiveRepo();
   if (!repo) {
-    vscode.window.showErrorMessage("Stickler: no git repository found.");
+    vscode.window.showErrorMessage("Commitproof: no git repository found.");
     return;
   }
 
   const cwd = repo.rootUri.fsPath;
   const diff = await getStagedDiff(cwd);
   if (!diff.trim()) {
-    vscode.window.showWarningMessage("Stickler: no staged changes to describe. Stage files first.");
+    vscode.window.showWarningMessage("Commitproof: no staged changes to describe. Stage files first.");
     return;
   }
 
@@ -50,7 +50,7 @@ async function generateCommitMessage() {
   }
 
   await vscode.window.withProgress(
-    { location: vscode.ProgressLocation.SourceControl, title: "Stickler: drafting commit..." },
+    { location: vscode.ProgressLocation.SourceControl, title: "Commitproof: drafting commit..." },
     async () => {
       try {
         const { message, passed, errors } = await draftEnforced({
@@ -65,11 +65,11 @@ async function generateCommitMessage() {
         repo.inputBox.value = message;
         if (enforce && !passed) {
           vscode.window.showWarningMessage(
-            `Stickler: couldn't satisfy commitlint after ${MAX_ATTEMPTS} tries - review before committing.\n${errors}`
+            `Commitproof: couldn't satisfy commitlint after ${MAX_ATTEMPTS} tries - review before committing.\n${errors}`
           );
         }
       } catch (err) {
-        vscode.window.showErrorMessage(`Stickler: ${(err as Error).message}`);
+        vscode.window.showErrorMessage(`Commitproof: ${(err as Error).message}`);
       }
     }
   );
@@ -84,7 +84,7 @@ async function ensureApiKey(cfg: vscode.WorkspaceConfiguration): Promise<string 
     return existing;
   }
   const choice = await vscode.window.showInformationMessage(
-    "Stickler needs an Anthropic API key to draft commit messages - it costs a fraction of a cent per commit.",
+    "Commitproof needs an Anthropic API key to draft commit messages - it costs a fraction of a cent per commit.",
     "Paste API key",
     "Get a key"
   );

@@ -1,0 +1,14 @@
+.vscode/**
+src/**
+test/**
+verify/**
+out-test/**
+**/*.ts
+**/*.map
+**/tsconfig*.json
+.gitignore
+.gitattributes
+.git/**
+commitlint.config.cjs
+DOGFOOD.md
+LISTING.md

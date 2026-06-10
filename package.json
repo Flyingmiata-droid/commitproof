@@ -1,54 +1,55 @@
 {
-  "name": "stickler",
-  "displayName": "Stickler \u2014 Commit messages that follow your rules",
-  "description": "AI-drafted git commit messages that obey your team's convention.",
+  "name": "commitproof",
+  "displayName": "Commitproof — AI commit messages that always pass commitlint",
+  "description": "AI drafts your commit message, then guarantees it passes your repo's commitlint — Conventional Commits, scopes, banned words, ticket IDs. Obeys your convention on the first try, unlike Copilot.",
   "version": "0.0.1",
-  "publisher": "stickler",
+  "publisher": "commitproof",
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
-    "SCM Providers"
+    "SCM Providers",
+    "AI"
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "stickler.generate",
-        "title": "Stickler: Generate Commit Message",
+        "command": "commitproof.generate",
+        "title": "Commitproof: Generate Commit Message",
         "icon": "$(sparkle)"
       }
     ],
     "menus": {
       "scm/title": [
         {
-          "command": "stickler.generate",
+          "command": "commitproof.generate",
           "group": "navigation",
           "when": "scmProvider == git"
         }
       ]
     },
     "configuration": {
-      "title": "Stickler",
+      "title": "Commitproof",
       "properties": {
-        "stickler.apiKey": {
+        "commitproof.apiKey": {
           "type": "string",
           "default": "",
           "markdownDescription": "Anthropic API key. Leave blank to use the `ANTHROPIC_API_KEY` environment variable."
         },
-        "stickler.model": {
+        "commitproof.model": {
           "type": "string",
           "default": "claude-sonnet-4-6",
           "description": "Model used to draft commit messages."
         },
-        "stickler.instructions": {
+        "commitproof.instructions": {
           "type": "string",
           "default": "Follow Conventional Commits: type(scope): subject. Imperative mood. Subject <= 72 chars. No body unless needed.",
           "editPresentation": "multilineText",
-          "description": "Your commit convention. Stickler enforces this \u2014 unlike Copilot."
+          "description": "Your commit convention. Commitproof enforces this — unlike Copilot."
         },
-        "stickler.enforce": {
+        "commitproof.enforce": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "When the repo has a commitlint config, validate the drafted message and regenerate until it passes."
@@ -62,7 +63,8 @@
     "test": "tsc -p tsconfig.test.json && node out-test/test/core.test.js",
     "verify:live": "tsc -p tsconfig.test.json && node out-test/verify/live.js",
     "verify:adversarial": "tsc -p tsconfig.test.json && node out-test/verify/adversarial.js",
-    "verify:commitlint": "tsc -p tsconfig.test.json && node out-test/verify/commitlint.js"
+    "verify:commitlint": "tsc -p tsconfig.test.json && node out-test/verify/commitlint.js",
+    "commit": "tsc -p tsconfig.test.json && node out-test/verify/commit.js"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
@@ -70,5 +72,17 @@
     "typescript": "^5.4.0",
     "@commitlint/cli": "^19.0.0",
     "@commitlint/config-conventional": "^19.0.0"
-  }
+  },
+  "keywords": [
+    "conventional commits",
+    "commitlint",
+    "commit message",
+    "commit message generator",
+    "git",
+    "copilot commit",
+    "custom commit format",
+    "ai commit",
+    "monorepo"
+  ],
+  "license": "MIT"
 }
