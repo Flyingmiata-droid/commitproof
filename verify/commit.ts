@@ -7,6 +7,8 @@
  */
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import * as fs from "node:fs";
+import * as path from "node:path";
 import {
   draftEnforced,
   hasCommitlint,
@@ -53,7 +55,7 @@ async function main() {
   ].join(", ");
   console.log(`Commitproof drafting (${flags})...`);
 
-  const { message, passed, errors } = await draftEnforced({ apiKey, model, instructions, diff, cwd, enforce, scope });
+  const { message, passed, errors, attempts } = await draftEnforced({ apiKey, model, instructions, diff, cwd, enforce, scope });
 
   console.log("\n--- generated commit message ---\n" + message + "\n--------------------------------");
 
@@ -62,8 +64,37 @@ async function main() {
     process.exit(1);
   }
 
+  const firstTry = attempts === 1;
+  let status: string;
+  if (!enforce) {
+    status = "\n(enforce off — no commitlint in this repo)";
+  } else if (firstTry) {
+    status = "\nfirst-try pass: YES";
+  } else {
+    status = "\nfirst-try pass: NO (took " + attempts + " drafts)";
+  }
+  console.log(status);
+
   await execFileAsync("git", ["commit", "-m", message], { cwd });
-  console.log("\nCommitted ✔  (run `git log -1` to see it)");
+  console.log("Committed ✔  (run `git log -1` to see it)");
+
+  appendDogfoodLog(cwd, message.split("\n")[0], enforce ? firstTry : null);
+  console.log("Logged to DOGFOOD-LOG.md — fill in the edit? / note columns.");
+}
+
+/** Append one row to the dogfood journal (created with a header if missing). Objective columns auto-filled; edit?/note left for the human. */
+function appendDogfoodLog(cwd: string, header: string, firstTry: boolean | null) {
+  const file = path.join(cwd, "DOGFOOD-LOG.md");
+  const date = new Date().toISOString().slice(0, 10);
+  const ft = firstTry === null ? "n/a" : firstTry ? "Y" : "N";
+  if (!fs.existsSync(file)) {
+    fs.writeFileSync(
+      file,
+      "# Dogfood log\n\nOne row per commit made through `npm run commit`. first-try is auto-filled; edit? and note are yours.\n\n" +
+        "| date | first-try | edit? | header | note |\n| --- | --- | --- | --- | --- |\n"
+    );
+  }
+  fs.appendFileSync(file, `| ${date} | ${ft} | ? | ${header.replace(/\|/g, "\\|")} |  |\n`);
 }
 
 main().catch((e) => {

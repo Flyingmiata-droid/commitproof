@@ -28,7 +28,7 @@ export async function draftEnforced(
   o: DraftOpts,
   draftFn: DraftFn = draft,
   lintFn: LintFn = lint
-): Promise<{ message: string; passed: boolean; errors: string }> {
+): Promise<{ message: string; passed: boolean; errors: string; attempts: number }> {
   let message = "";
   let errors = "";
 
@@ -43,17 +43,17 @@ export async function draftEnforced(
     message = applyScope(message, o.scope);
 
     if (!o.enforce) {
-      return { message, passed: true, errors: "" };
+      return { message, passed: true, errors: "", attempts: attempt + 1 };
     }
 
     const result = await lintFn(o.cwd, message);
     if (result.ok) {
-      return { message, passed: true, errors: "" };
+      return { message, passed: true, errors: "", attempts: attempt + 1 };
     }
     errors = result.output;
   }
 
-  return { message, passed: false, errors };
+  return { message, passed: false, errors, attempts: MAX_ATTEMPTS };
 }
 
 /** Ticket ID from a branch name, e.g. feature/JIRA-123-foo -> JIRA-123. */
