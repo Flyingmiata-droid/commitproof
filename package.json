@@ -2,7 +2,7 @@
   "name": "commitproof",
   "displayName": "Commitproof \u2014 AI commit messages that always pass commitlint",
   "description": "AI drafts your commit message, then guarantees it passes your repo's commitlint \u2014 Conventional Commits, scopes, banned words, ticket IDs. Obeys your convention on the first try, unlike Copilot.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "icon": "icon.png",
   "publisher": "commitproof",
   "engines": {
