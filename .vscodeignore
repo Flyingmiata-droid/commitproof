@@ -12,3 +12,8 @@ out-test/**
 commitlint.config.cjs
 DOGFOOD.md
 LISTING.md
+LAUNCH.md
+PUBLISH.md
+DOGFOOD-LOG.md
+icon.svg
+icon16.png

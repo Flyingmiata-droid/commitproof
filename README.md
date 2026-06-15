@@ -2,36 +2,65 @@
 
 **Copilot ignores your commit instructions. Commitproof enforces them.**
 
-AI-drafted git commit messages that obey your team's convention — Conventional Commits, custom scopes, banned words. Reads your staged diff, drafts a message that follows the rules you set, validates it against your repo's commitlint config, and regenerates until it passes — then drops it in the Source Control box.
+You wrote a commit convention. Your tooling won't follow it. Copilot hands you `Implement code changes to enhance functionality` and you rewrite it by hand — again.
 
-> Status: v0.0.1 spike — generate + enforce. The enforcement loop (validate against `commitlint`, regenerate-until-valid) is the moat and is wired in.
+Commitproof reads your staged diff, drafts a message, then **validates it against your repo's actual `commitlint` config and regenerates until it passes** — before it ever reaches the commit box. AI drafts. A rules engine enforces. The difference is a guarantee.
 
-## Use
+## Watch it work
 
-1. Set `commitproof.apiKey` (or export `ANTHROPIC_API_KEY`).
-2. Edit `commitproof.instructions` to your convention.
-3. Stage changes, click the sparkle in the Source Control title bar (or run **Commitproof: Generate Commit Message**).
+Give it a deliberately strict rule — *type must be `fix`, header ≤ 32 characters, the word "add" is banned* — on a change that literally adds a feature. The model breaks the rule on its first attempt **every time**. Commitproof catches each failure, feeds the error back, and regenerates:
 
-If your repo has a commitlint config, Commitproof validates each draft against it and regenerates (up to 3x) until the message passes. No commitlint config → it just drafts.
+```
+#1  first attempt: fail  →  enforced: PASS  | fix(auth): block brute force
+#2  first attempt: fail  →  enforced: PASS  | fix(auth): lock account after failures
+...
+first-try compliance : 0/10
+final (enforced)     : 10/10   ← every message passes the hook
+```
+
+A prompt can't promise that. A rules engine can.
+
+## What it does
+
+- **Enforces your commitlint config** — detects `commitlint.config.*` / `.commitlintrc.*` and validates every draft against it.
+- **Regenerate-until-valid** — on failure, the exact commitlint errors are fed back and the message is redrafted (up to 3×). No off-spec message reaches your commit box.
+- **Deterministic scope injection** — derives the Conventional Commit scope from changed package paths (`packages/api/**` → `feat(api): …`).
+- **Ticket-aware** — pulls the ticket id from your branch (`feature/JIRA-123-…`) and references it per your convention.
+- **Your rules, not ours** — Conventional Commits by default; point it at any convention you already enforce.
+
+## How it works
+
+1. Stage your changes.
+2. Click the sparkle in the Source Control title bar (or run **Commitproof: Generate Commit Message**).
+3. It drafts → validates against commitlint → regenerates until it passes → drops the result in the commit box.
+
+No commitlint config in the repo? It still drafts a clean Conventional Commit — it just has nothing to enforce against.
 
 ## Settings
 
-- `commitproof.apiKey` — Anthropic API key (blank → `ANTHROPIC_API_KEY`).
-- `commitproof.model` — default `claude-sonnet-4-6`.
-- `commitproof.instructions` — your commit convention. Commitproof obeys it.
-- `commitproof.enforce` — validate against commitlint + regenerate-until-valid (default `true`).
+| Setting | Default | What it does |
+|---|---|---|
+| `commitproof.apiKey` | `""` | Anthropic API key (or use the `ANTHROPIC_API_KEY` env var). |
+| `commitproof.model` | `claude-sonnet-4-6` | Model used to draft. |
+| `commitproof.instructions` | Conventional Commits | Your commit convention — Commitproof enforces it. |
+| `commitproof.enforce` | `true` | Validate against commitlint and regenerate until the draft passes. |
+
+## Free vs Pro
+
+| Free | Pro ($5–15/mo) |
+|---|---|
+| Unlimited solo use, bring-your-own key | Team-shared config sync |
+| Full convention config | Hosted inference (no API key) |
+| commitlint validation + regenerate-until-valid | CI hook that rejects off-spec commits |
+
+Free is best-in-class on its own. Pro is for teams.
 
 ## Develop
 
 ```bash
 npm install
 npm run compile   # tsc -> out/
+npm test          # core + enforce-loop unit tests (no API key needed)
 ```
 
-Press `F5` to launch the Extension Development Host.
-
-## Roadmap
-
-- **Done** — commitlint validation + regenerate-until-valid loop (the moat).
-- **Next** — ticket ID from branch name, scope from changed package paths.
-- **Pro** — team-shared config sync, hosted inference (no key), CI hook that rejects off-spec commits.
+The moat lives in `src/core.ts` (pure, no editor dependency) so the enforce loop is unit-tested. `src/extension.ts` is the VS Code glue. Press `F5` for the Extension Development Host.

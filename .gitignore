@@ -2,3 +2,8 @@ node_modules/
 out/
 out-test/
 *.vsix
+
+# internal go-to-market docs — keep out of the public repo
+LAUNCH.md
+PUBLISH.md
+SOFTLAUNCH.md

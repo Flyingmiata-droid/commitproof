@@ -1,8 +1,9 @@
 {
   "name": "commitproof",
-  "displayName": "Commitproof — AI commit messages that always pass commitlint",
-  "description": "AI drafts your commit message, then guarantees it passes your repo's commitlint — Conventional Commits, scopes, banned words, ticket IDs. Obeys your convention on the first try, unlike Copilot.",
+  "displayName": "Commitproof \u2014 AI commit messages that always pass commitlint",
+  "description": "AI drafts your commit message, then guarantees it passes your repo's commitlint \u2014 Conventional Commits, scopes, banned words, ticket IDs. Obeys your convention on the first try, unlike Copilot.",
   "version": "0.0.1",
+  "icon": "icon.png",
   "publisher": "commitproof",
   "engines": {
     "vscode": "^1.85.0"
@@ -47,7 +48,7 @@
           "type": "string",
           "default": "Follow Conventional Commits: type(scope): subject. Imperative mood. Subject <= 72 chars. No body unless needed.",
           "editPresentation": "multilineText",
-          "description": "Your commit convention. Commitproof enforces this — unlike Copilot."
+          "description": "Your commit convention. Commitproof enforces this \u2014 unlike Copilot."
         },
         "commitproof.enforce": {
           "type": "boolean",
@@ -64,7 +65,8 @@
     "verify:live": "tsc -p tsconfig.test.json && node out-test/verify/live.js",
     "verify:adversarial": "tsc -p tsconfig.test.json && node out-test/verify/adversarial.js",
     "verify:commitlint": "tsc -p tsconfig.test.json && node out-test/verify/commitlint.js",
-    "commit": "tsc -p tsconfig.test.json && node out-test/verify/commit.js"
+    "commit": "tsc -p tsconfig.test.json && node out-test/verify/commit.js",
+    "eval:haiku": "tsc -p tsconfig.test.json && node out-test/verify/haiku-eval.js"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
@@ -84,5 +86,13 @@
     "ai commit",
     "monorepo"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Flyingmiata-droid/commitproof.git"
+  },
+  "homepage": "https://github.com/Flyingmiata-droid/commitproof#readme",
+  "bugs": {
+    "url": "https://github.com/Flyingmiata-droid/commitproof/issues"
+  }
 }
