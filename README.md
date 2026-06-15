@@ -8,6 +8,8 @@ Commitproof reads your staged diff, drafts a message, then **validates it agains
 
 ## Watch it work
 
+![Commitproof enforce loop: first-try 0/10, after enforcement 10/10](https://raw.githubusercontent.com/Flyingmiata-droid/commitproof/main/commitproof-demo.gif)
+
 Give it a deliberately strict rule — *type must be `fix`, header ≤ 32 characters, the word "add" is banned* — on a change that literally adds a feature. The model breaks the rule on its first attempt **every time**. Commitproof catches each failure, feeds the error back, and regenerates:
 
 ```
