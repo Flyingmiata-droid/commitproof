@@ -15,6 +15,8 @@ export interface DraftOpts {
   enforce: boolean;
   /** Conventional-commit scope to inject deterministically (from changed paths). */
   scope?: string;
+  /** Ticket ID (from branch name) to guarantee in the message. */
+  ticket?: string;
 }
 
 export type DraftFn = (apiKey: string, model: string, instructions: string, diff: string) => Promise<string>;
@@ -41,6 +43,7 @@ export async function draftEnforced(
 
     message = await draftFn(o.apiKey, o.model, o.instructions + feedback, o.diff);
     message = applyScope(message, o.scope);
+    message = applyTicket(message, o.ticket);
 
     if (!o.enforce) {
       return { message, passed: true, errors: "", attempts: attempt + 1 };
@@ -91,6 +94,19 @@ export function applyScope(message: string, scope: string | undefined): string {
     return message; // not a conventional header, or scope already present -> respect the draft
   }
   return `${m[1]}(${scope})${m[3]}: ${m[4]}${rest}`;
+}
+
+/**
+ * Guarantee the ticket ID appears in the message. The model is asked (via a hint) to
+ * place it per the user's convention; if it's already present we respect that placement.
+ * Only when it's entirely absent do we append a `Refs:` footer — the enforcement
+ * philosophy applied to ticket IDs: don't trust the hint, guarantee the outcome.
+ */
+export function applyTicket(message: string, ticket: string | undefined): string {
+  if (!ticket || message.includes(ticket)) {
+    return message;
+  }
+  return `${message.trimEnd()}\n\nRefs: ${ticket}`;
 }
 
 const COMMITLINT_CONFIGS = [

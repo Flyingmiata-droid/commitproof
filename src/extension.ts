@@ -61,6 +61,7 @@ async function generateCommitMessage() {
           cwd,
           enforce,
           scope,
+          ticket,
         });
         repo.inputBox.value = message;
         if (enforce && !passed) {

@@ -55,7 +55,7 @@ async function main() {
   ].join(", ");
   console.log(`Commitproof drafting (${flags})...`);
 
-  const { message, passed, errors, attempts } = await draftEnforced({ apiKey, model, instructions, diff, cwd, enforce, scope });
+  const { message, passed, errors, attempts } = await draftEnforced({ apiKey, model, instructions, diff, cwd, enforce, scope, ticket });
 
   console.log("\n--- generated commit message ---\n" + message + "\n--------------------------------");
 

@@ -4,6 +4,7 @@ import {
   ticketFromBranch,
   scopeFromFiles,
   applyScope,
+  applyTicket,
   type LintFn,
 } from "../src/core";
 
@@ -60,6 +61,16 @@ const baseOpts = {
   await test("applyScope: leaves non-conventional header alone", () =>
     assert.strictEqual(applyScope("random message", "api"), "random message"));
 
+  // --- applyTicket ---
+  await test("applyTicket: appends footer when absent", () =>
+    assert.strictEqual(applyTicket("feat: add thing", "JIRA-123"), "feat: add thing\n\nRefs: JIRA-123"));
+  await test("applyTicket: respects ticket already placed in header", () =>
+    assert.strictEqual(applyTicket("feat: JIRA-123 add thing", "JIRA-123"), "feat: JIRA-123 add thing"));
+  await test("applyTicket: respects ticket already placed in body", () =>
+    assert.strictEqual(applyTicket("feat: x\n\nCloses JIRA-123", "JIRA-123"), "feat: x\n\nCloses JIRA-123"));
+  await test("applyTicket: no ticket -> unchanged", () =>
+    assert.strictEqual(applyTicket("feat: x", undefined), "feat: x"));
+
   // --- enforcement loop (the moat) ---
   await test("loop: converges when a later attempt passes", async () => {
     let n = 0;
@@ -97,6 +108,12 @@ const baseOpts = {
     const draftFn = async () => "feat: x";
     const r = await draftEnforced({ ...baseOpts, scope: "api" }, draftFn, stubLint);
     assert.strictEqual(r.message, "feat(api): x");
+  });
+
+  await test("loop: ticket injected before lint", async () => {
+    const draftFn = async () => "feat: x";
+    const r = await draftEnforced({ ...baseOpts, ticket: "JIRA-123" }, draftFn, stubLint);
+    assert.strictEqual(r.message, "feat: x\n\nRefs: JIRA-123");
   });
 
   console.log(failures === 0 ? "\nALL PASS" : `\n${failures} FAILED`);
